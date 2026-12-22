@@ -1,6 +1,6 @@
 # Green Taxi Daily Revenue: project notes
 
-_Last updated: 15 Nov 2026_
+_Last updated: 22 Dec 2026_
 
 ## Project
 **Green Taxi Daily Revenue.** How much revenue did NYC green taxis take per day in
@@ -24,7 +24,7 @@ and writes one revenue figure per pickup date. It runs as a plain command or as 
    with a fake HTTP response (no network).
 5. **Orchestrate:** wrapped the stages as Prefect tasks in one flow, with retries on the
    three downloads.
-6. **Present:** results deck `presentation/green-taxi-daily-revenue.pptx`, later with the
+6. **Present:** results deck `~/Projects/pptx/decks/Data-pipeline-project.pptx`, later with the
    three project questions added.
 
 ## Results
@@ -53,3 +53,4 @@ and writes one revenue figure per pickup date. It runs as a plain command or as 
   fix and CLI improvements (PR #5).
 - 10 Nov 2026: the three project questions added to the presentation.
 - 15 Nov 2026: project notes created.
+- 22 Dec 2026: changes since the last notes update: Remove per-project slide deck — the deck now lives in ~/Projects/pptx/decks/ (path updated).
