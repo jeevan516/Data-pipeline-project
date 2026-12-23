@@ -6,7 +6,14 @@ from pathlib import Path
 
 import requests
 
-from .config import BASE_URL, DOWNLOAD_TIMEOUT_SECONDS, MONTHS, RAW_DIR, file_name, file_url
+from .config import (
+    BASE_URL,
+    DOWNLOAD_TIMEOUT_SECONDS,
+    MONTHS,
+    RAW_DIR,
+    file_name,
+    file_url,
+)
 
 log = logging.getLogger(__name__)
 

@@ -76,17 +76,33 @@ data/
 notebooks/
   01-explore-green-taxi.ipynb   # data checks behind the cleaning rules (exploration only)
 src/green_taxi/
-  config.py            # URL, months, folders
+  config.py            # URL, months, folders (each overridable by env var)
   extract.py           # download the monthly Parquet files
   transform.py         # clean + group by day
   load.py              # write the output files and run report
   pipeline.py          # entry point: runs the three stages in order (`green-taxi`)
   flow.py              # Prefect flow: the same stages as tasks, with retries
-tests/                 # transform rules and download re-run behaviour
-presentation/
-  green-taxi-daily-revenue.pptx   # results deck (11 slides, speaker notes included)
+tests/                 # transform rules, download re-run behaviour, config and load
 solution/              # the course's reference solution (unchanged)
 ```
+
+## Settings and new data sources
+
+Every setting in `config.py` can be overridden with an environment variable; the defaults
+reproduce the result above.
+
+| Variable | Default |
+|---|---|
+| `GREEN_TAXI_MONTHS` | `2025-01,2025-02,2025-03` (or `--months 2025-04 --months 2025-05`) |
+| `GREEN_TAXI_BASE_URL` | `https://d37ci6vzurychx.cloudfront.net/trip-data` |
+| `GREEN_TAXI_FILE_TEMPLATE` | `green_tripdata_{month}.parquet` |
+| `GREEN_TAXI_RAW_DIR` / `GREEN_TAXI_PROCESSED_DIR` | `data/raw` / `data/processed` |
+| `GREEN_TAXI_DOWNLOAD_TIMEOUT` | `60` seconds |
+
+To add a new source, keep the three stages: a function in `extract.py` that stages the raw
+file (atomic `.part` rename, skip if present), the cleaning rules in `transform.py` with a
+row count per rule in `CleaningReport`, and an extra writer in `load.py` (for example a
+database table next to the CSV/Parquet). Add a test per stage in `tests/`.
 
 ## Design choices
 
