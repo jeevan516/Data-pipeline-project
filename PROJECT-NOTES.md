@@ -1,6 +1,6 @@
 # Green Taxi Daily Revenue: project notes
 
-_Last updated: 22 Dec 2026_
+_Last updated: 23 Dec 2026_
 
 ## Project
 **Green Taxi Daily Revenue.** How much revenue did NYC green taxis take per day in
@@ -37,12 +37,14 @@ and writes one revenue figure per pickup date. It runs as a plain command or as 
 | Busiest / quietest day | Thu 2025-03-13 ($48,362.43) / Sun 2025-01-19 ($23,401.09) |
 | Negative amounts | 468 of 478 matched to an original charge (refunds); dropping only negatives would overstate revenue by about $6,460 |
 | Rows kept on purpose | 254 `$0` trips (not counted as paid); 518 dropoff-before-pickup rows (vendor clock error) |
-| Test suite | **11 / 11 pass** (`uv run pytest -q`, run 15 Nov 2026) |
+| Test suite | **16 / 16 pass** (`uv run pytest -q`, run 23 Dec 2026; 11 before the cleanup added config and load tests). Re-run on the staged files gave byte-identical outputs |
 
 ## Future engineering
 - Load the daily revenue into Postgres and schedule the Prefect flow for new months.
 - Data-quality checks that fail the run, e.g. when the share of removed rows jumps or a day is missing.
-- Make the months a command-line option instead of a constant.
+- New integrations: yellow-taxi and FHV files through `GREEN_TAXI_FILE_TEMPLATE` (plus a
+  column mapping in `transform.py`), a Postgres or DuckDB writer in `load.py` next to the
+  CSV/Parquet files, and a Prefect deployment that runs each new month via `GREEN_TAXI_MONTHS`.
 - Integration test that runs the whole pipeline on a small Parquet fixture.
 - Report fare-only revenue (`fare_amount`) next to total revenue.
 
@@ -54,3 +56,4 @@ and writes one revenue figure per pickup date. It runs as a plain command or as 
 - 10 Nov 2026: the three project questions added to the presentation.
 - 15 Nov 2026: project notes created.
 - 22 Dec 2026: changes since the last notes update: Remove per-project slide deck — the deck now lives in ~/Projects/pptx/decks/ (path updated).
+- 23 Dec 2026: cleanup — security checks, duplicate code, every config value overridable by env var (defaults unchanged, re-run byte-identical), `--months` CLI option, http(s)-only base URL, config and load tests, lock upgrades (oauthlib, opentelemetry, semver, tornado CVEs), README settings table and stale deck reference removed; 16 tests pass.
